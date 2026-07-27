@@ -16,8 +16,8 @@ final class PermissionWindowController: NSWindowController, NSWindowDelegate {
         self.model = model
         self.onClose = onClose
 
-        let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 560, height: 390),
+        let window = NSPanel(
+            contentRect: NSRect(x: 0, y: 0, width: 580, height: 420),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered,
             defer: false
@@ -36,6 +36,9 @@ final class PermissionWindowController: NSWindowController, NSWindowDelegate {
         window.title = "TabTap 权限与状态"
         window.contentView = guideView
         window.isReleasedWhenClosed = false
+        window.level = .floating
+        window.hidesOnDeactivate = false
+        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         window.center()
 
         super.init(window: window)

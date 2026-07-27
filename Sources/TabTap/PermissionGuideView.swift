@@ -7,6 +7,7 @@ final class PermissionGuideView: NSView {
     private let restartApplication: () -> Void
     private let finish: () -> Void
 
+    private let applicationDragView: ApplicationDragView
     private let accessibilityStep: PermissionStepView
     private let inputMonitoringStep: PermissionStepView
     private let monitoringImageView = NSImageView()
@@ -25,10 +26,11 @@ final class PermissionGuideView: NSView {
         self.recheckPermissions = recheckPermissions
         self.restartApplication = restartApplication
         self.finish = finish
+        applicationDragView = ApplicationDragView(applicationURL: Bundle.main.bundleURL)
         accessibilityStep = PermissionStepView(
             step: 1,
             title: "辅助功能",
-            detail: "允许识别 Chrome 原生标签页。更新测试版后若开关已开启但仍待授权，请关闭后重新开启。",
+            detail: "允许识别 Chrome 原生标签页。更新测试版后，请移除权限列表中的旧版 TabTap，并为当前版本重新授权。",
             buttonTitle: "打开辅助功能设置",
             buttonIcon: "gearshape",
             action: requestAccessibility
@@ -36,8 +38,8 @@ final class PermissionGuideView: NSView {
         inputMonitoringStep = PermissionStepView(
             step: 2,
             title: "输入监控",
-            detail: "授权后需要重新启动 TabTap。未正式签名的测试版若未自动出现，请使用“+”添加。",
-            buttonTitle: "申请并打开设置",
+            detail: "授权后需要重新启动 TabTap。更新测试版后，同样需要移除旧版记录并重新授权。",
+            buttonTitle: "打开设置",
             buttonIcon: "cursorarrow.click.2",
             action: requestInputMonitoring
         )
@@ -55,6 +57,7 @@ final class PermissionGuideView: NSView {
     func update() {
         accessibilityStep.update(isGranted: model.accessibilityGranted)
         inputMonitoringStep.update(isGranted: model.inputMonitoringGranted)
+        applicationDragView.isHidden = model.allPermissionsGranted
 
         let isRunning = model.monitoringRunning
         let monitoringIcon = isRunning ? "checkmark.circle.fill" : "circle.dotted"
@@ -79,6 +82,7 @@ final class PermissionGuideView: NSView {
 
         let rootStack = NSStackView(views: [
             header,
+            applicationDragView,
             accessibilityStep,
             inputMonitoringStep,
             divider,

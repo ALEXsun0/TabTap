@@ -345,10 +345,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func openAccessibilitySettings() {
+        showPermissionWindow()
         requestAccessibilityPermission(openSettings: true)
     }
 
     @objc private func openInputMonitoringSettings() {
+        showPermissionWindow()
         requestInputMonitoringPermission(openSettings: true)
     }
 
